@@ -83,9 +83,9 @@ int main(void)
 		// Data voor de LED's voorbereiden.
 		if(direction)
 		{
-			// Lichtblauw looplicht maken.
+			// Groen  looplicht maken.
 			ClearData(ledData);
-			Ws2813SetLed(ledData, count, 0, 0, 255);
+			Ws2813SetLed(ledData, count, 0, 255, 0);
 			
 			// Opschuiven naar boven.
 			count++;
@@ -96,9 +96,9 @@ int main(void)
 		}
 		else
 		{
-			// Lichtblauw looplicht maken.
+			// Rood looplicht maken.
 			ClearData(ledData);
-			Ws2813SetLed(ledData, count, 0, 0, 255);
+			Ws2813SetLed(ledData, count, 255, 0, 0);
 			
 			// Opschuiven naar beneden.
 			count--;
