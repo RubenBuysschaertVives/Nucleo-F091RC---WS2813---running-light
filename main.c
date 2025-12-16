@@ -1,3 +1,7 @@
+// Deze code kan een stukje LED-strip met 5 LED's van het type WS2813 aansturen.
+// Wanneer er 'UP' of 'DOWN' aangeleverd wordt via UART2, loopt een looplicht in de juiste zin.
+
+
 // Includes.
 #include "stm32f091xc.h"
 #include "stdio.h"
@@ -13,6 +17,7 @@
 
 // Defines.
 #define MAX_NUMBER_OF_CHARS 50
+#define LOOP_DELAY 200
 
 // Functie prototypes.
 void SystemClock_Config(void);
@@ -47,6 +52,7 @@ int main(void)
 	// Laten weten dat we opgestart zijn, via de USART2 (USB).
 	StringToUsart2("Reboot\r\n");
 	
+	// Afhankelijk van de startrichting, de count initialiseren.
 	if(direction)
 		count = 0;
 	else
@@ -55,7 +61,7 @@ int main(void)
 	// Oneindige lus starten.
 	while (1)
 	{
-		// Is er UART-data binnengekomen? Wissel van richting.
+		// Is er UART-data binnengekomen? Wissel van richting indien nodig.
 		if(newDataReceived)
 		{
 			// Vlag resetten.
@@ -69,6 +75,7 @@ int main(void)
 			if(strncmp(receivedText, "DOWN", 4) == 0)
 				direction = false;
 			
+			// Alle data wissen zodat 'opnieuw gestart' kan worden.
 			ClearData(ledData);
 		}
 		
@@ -80,10 +87,10 @@ int main(void)
 			ClearData(ledData);
 			Ws2813SetLed(ledData, count, 0, 0, 255);
 			
-			// Opschuiven.
+			// Opschuiven naar boven.
 			count++;
 			
-			// Terugkeren naar onder.
+			// Terugkeren naar onder indien nodig.
 			if(count >= NUMBER_OF_LEDS)
 				count = 0;
 		}
@@ -93,23 +100,23 @@ int main(void)
 			ClearData(ledData);
 			Ws2813SetLed(ledData, count, 0, 0, 255);
 			
-			// Opschuiven.
+			// Opschuiven naar beneden.
 			count--;
 			
-			// Terugkeren naar boven.
+			// Terugkeren naar boven indien nodig.
 			if(count < 0)
 				count = NUMBER_OF_LEDS - 1;
 		}
 		
 		
-		// Klaar met verzenden?
+		// Klaar met verzenden van de vorige data naar de LED's?
 		if(!busySending)
 			// Verzend een nieuwe datastroom.
 			Ws2813SendData(ledData);
 		
 		
 		// Snelheid van het looplicht bepalen.
-		WaitForMs(200);
+		WaitForMs(LOOP_DELAY);
 	}
 	
 	// Terugkeren zonder fouten... (unreachable).
@@ -144,6 +151,7 @@ void WaitForMs(uint32_t timespan)
 	while(ticks < startTime + timespan);
 }
 
+// Interrupt handler voor UART2 (USB VCOM-poort).
 void USART2_IRQHandler(void)
 {		
 	// Is er een byte ontvangen?

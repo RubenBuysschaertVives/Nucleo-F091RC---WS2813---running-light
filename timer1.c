@@ -1,6 +1,7 @@
 #include "stm32f091xc.h"
 #include "timer1.h"
 
+// Timer 1 instellen om de bittrein voor de WS2813 te genereren. Gebruik daarvoor DMA.
 void InitTimer1(void)
 {
 	// Clock voor GPIO's inschakelen.

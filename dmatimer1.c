@@ -4,8 +4,6 @@
 
 extern volatile bool busySending;
 
-// TODO: je kan wellicht ook gebruik maken van het TIM1_CH2 kanaal i.p.v. TIM1_UP... Wat is de beste keuze?
-
 // DMA instellen op Timer 1 CH2.
 void InitDmaTimer1(void)
 {
@@ -41,7 +39,7 @@ void StartDmaTimer1(uint32_t memoryAddress, uint16_t bytesToSend)
 	{					
 		DMA1_Channel5->CCR &= ~DMA_CCR_EN;											// Channel 5 disable (DMA-actie nog niet starten).
 		DMA1_Channel5->CNDTR = bytesToSend;											// Het aantal bytes dat verstuurd moet worden.
-		DMA1_Channel5->CPAR = (uint32_t)(&(TIM1->CCR2));					// Het startadres van de 'peripheral' kiezen.
+		DMA1_Channel5->CPAR = (uint32_t)(&(TIM1->CCR2));				// Het startadres van de 'peripheral' kiezen.
 		DMA1_Channel5->CMAR = (uint32_t)memoryAddress;					// Het startadres van de 'memory' kiezen.
 		DMA1_Channel5->CCR |= DMA_CCR_EN;												// Channel 5 enable (DMA-actie starten).
 		

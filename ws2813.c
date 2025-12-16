@@ -5,6 +5,7 @@
 
 extern volatile bool busySending;
 
+// Data voor één LED aanpassen.
 void Ws2813SetLed(uint8_t ledData[NUMBER_OF_LEDS][NUMBER_OF_COLORS_PER_LED], uint32_t ledNumber, uint8_t red, uint8_t green, uint8_t blue)
 {
 	if(ledNumber < NUMBER_OF_LEDS)
@@ -15,6 +16,7 @@ void Ws2813SetLed(uint8_t ledData[NUMBER_OF_LEDS][NUMBER_OF_COLORS_PER_LED], uin
 	}
 }
 
+// Data versturen via Timer1 en DMA.
 // Gebaseerd op: https://controllerstech.com/interface-ws2812-with-stm32/.
 void Ws2813SendData(uint8_t ledData[NUMBER_OF_LEDS][NUMBER_OF_COLORS_PER_LED])
 {
